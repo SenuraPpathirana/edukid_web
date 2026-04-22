@@ -20,18 +20,28 @@ import { testEmailConfig, sendVerificationEmail } from "./modules/email/email.se
 const app = express();
 
 // middlewares
-// Configure CORS for hybrid mode (development + production)
+// Configure CORS — supports dev wildcard and production origin whitelist.
+// Add origins via FRONTEND_URL or comma-separated ALLOWED_ORIGINS in .env
 const allowedOrigins = [
   'http://localhost:8080',
   'http://localhost:5173',
   'http://localhost:3000',
   process.env.FRONTEND_URL,
-  process.env.RENDER_EXTERNAL_URL
+  process.env.RENDER_EXTERNAL_URL,
+  // Support multiple extra origins: ALLOWED_ORIGINS=http://1.2.3.4:8080,https://yourdomain.com
+  ...(process.env.ALLOWED_ORIGINS
+    ? process.env.ALLOWED_ORIGINS.split(',').map(o => o.trim())
+    : [])
 ].filter(Boolean);
 
 app.use(cors({
-  origin: process.env.NODE_ENV === 'production' 
-    ? allowedOrigins 
+  origin: process.env.NODE_ENV === 'production'
+    ? (origin, callback) => {
+        // Allow requests with no origin (mobile apps, curl, Postman, PayHere webhooks)
+        if (!origin) return callback(null, true);
+        if (allowedOrigins.includes(origin)) return callback(null, true);
+        callback(new Error(`CORS: origin '${origin}' not allowed`));
+      }
     : '*',
   methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH', 'OPTIONS'],
   allowedHeaders: ['Content-Type', 'Authorization'],

@@ -1,0 +1,243 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* EduKid Professional Design System */
+    --background: 0 0% 98%;
+    --foreground: 220 20% 10%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 20% 10%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 20% 10%;
+
+    /* Deep Indigo Primary */
+    --primary: 243 75% 42%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Gradient colors for CTA */
+    --primary-gradient-start: 243 75% 42%;
+    --primary-gradient-end: 217 91% 50%;
+
+    --secondary: 220 14% 96%;
+    --secondary-foreground: 220 20% 25%;
+
+    --muted: 220 14% 96%;
+    --muted-foreground: 220 10% 46%;
+
+    --accent: 220 14% 94%;
+    --accent-foreground: 220 20% 20%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 13% 91%;
+    --input: 220 13% 91%;
+    --ring: 243 75% 42%;
+
+    --radius: 0.75rem;
+
+    /* Custom tokens */
+    --surface-elevated: 0 0% 100%;
+    --text-primary: 220 20% 10%;
+    --text-secondary: 220 10% 40%;
+    --text-muted: 220 8% 55%;
+    --premium-badge: 45 93% 47%;
+    --success: 142 76% 36%;
+    --success-foreground: 0 0% 100%;
+
+    /* Shadows */
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.03);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.03);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -4px rgba(0, 0, 0, 0.03);
+    --shadow-card: 0 1px 3px 0 rgba(0, 0, 0, 0.04), 0 1px 2px -1px rgba(0, 0, 0, 0.04);
+  }
+
+  .dark {
+    --background: 220 20% 8%;
+    --foreground: 0 0% 95%;
+
+    --card: 220 18% 12%;
+    --card-foreground: 0 0% 95%;
+
+    --popover: 220 18% 12%;
+    --popover-foreground: 0 0% 95%;
+
+    --primary: 243 75% 55%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 220 14% 18%;
+    --secondary-foreground: 0 0% 90%;
+
+    --muted: 220 14% 18%;
+    --muted-foreground: 220 10% 60%;
+
+    --accent: 220 14% 20%;
+    --accent-foreground: 0 0% 95%;
+
+    --destructive: 0 62% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 14% 20%;
+    --input: 220 14% 20%;
+    --ring: 243 75% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    font-family: 'Inter', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@layer components {
+  /* Primary gradient button style */
+  .btn-primary-gradient {
+    @apply relative overflow-hidden font-semibold text-white rounded-xl px-6 py-3 transition-all duration-200;
+    background: linear-gradient(135deg, hsl(var(--primary-gradient-start)) 0%, hsl(var(--primary-gradient-end)) 100%);
+    box-shadow: 0 4px 14px 0 rgba(79, 70, 229, 0.25);
+  }
+
+  .btn-primary-gradient:hover {
+    box-shadow: 0 6px 20px 0 rgba(79, 70, 229, 0.35);
+    transform: translateY(-1px);
+  }
+
+  .btn-primary-gradient:active {
+    transform: translateY(0);
+  }
+
+  .btn-primary-gradient:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+  }
+
+  /* Card elevation styles */
+  .card-elevated {
+    @apply bg-card rounded-2xl border border-border;
+    box-shadow: var(--shadow-card);
+  }
+
+  .card-elevated-lg {
+    @apply bg-card rounded-2xl border border-border;
+    box-shadow: var(--shadow-md);
+  }
+
+  /* Mobile app container - consistent max width */
+  .app-container {
+    @apply min-h-screen bg-background max-w-md mx-auto w-full;
+  }
+
+  /* Mobile dialog/modal container - never exceed app container */
+  .mobile-dialog {
+    @apply w-[calc(100%-2rem)] max-w-[448px] mx-auto;
+  }
+
+  /* Mobile dialog content - standard sizes */
+  .mobile-dialog-sm {
+    @apply w-[calc(100%-2rem)] max-w-[320px] mx-auto;
+  }
+
+  .mobile-dialog-md {
+    @apply w-[calc(100%-2rem)] max-w-[384px] mx-auto;
+  }
+
+  .mobile-dialog-lg {
+    @apply w-[calc(100%-2rem)] max-w-[448px] mx-auto;
+  }
+
+  /* Safe area padding for mobile */
+  .safe-area-top {
+    padding-top: env(safe-area-inset-top, 0);
+  }
+
+  .safe-area-bottom {
+    padding-bottom: env(safe-area-inset-bottom, 0);
+  }
+
+  /* Premium badge styling */
+  .premium-badge {
+    @apply inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium;
+    background: linear-gradient(135deg, hsl(45 93% 47%) 0%, hsl(36 100% 50%) 100%);
+    color: hsl(20 20% 15%);
+  }
+
+  .free-badge {
+    @apply inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium bg-secondary text-secondary-foreground;
+  }
+
+  /* Lock overlay for premium content */
+  .premium-lock-overlay {
+    @apply absolute inset-0 bg-background/60 backdrop-blur-[2px] rounded-2xl flex items-center justify-center;
+  }
+
+  /* OTP input styling */
+  .otp-input {
+    @apply w-12 h-14 text-center text-xl font-semibold border-2 border-border rounded-xl bg-background focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all;
+  }
+}
+
+@layer utilities {
+  /* Text utilities */
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* Animation utilities */
+  .animate-fade-in {
+    animation: fadeIn 0.3s ease-out;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .animate-scale-in {
+    animation: scaleIn 0.2s ease-out;
+  }
+
+  @keyframes scaleIn {
+    from {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  /* Hide scrollbar utility */
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}

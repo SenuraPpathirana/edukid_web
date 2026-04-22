@@ -459,6 +459,62 @@ const getAllUsers = async () => {
   }
 };
 
+/**
+ * Get all error reports with user information
+ * @param {string} status - Optional status filter (Pending, Resolved, etc.)
+ * @returns {Promise<Array>}
+ */
+const getErrorReports = async (status = null) => {
+  try {
+    let query = supabase
+      .from('error_report')
+      .select(`
+        *,
+        user:user!error_report_user_id_fkey(user_id, fname, lname, email)
+      `)
+      .order('submitted_at', { ascending: false });
+    
+    if (status) {
+      query = query.eq('status', status);
+    }
+    
+    const { data, error } = await query;
+    
+    if (error) {
+      throw new Error(`Failed to fetch error reports: ${error.message}`);
+    }
+    
+    return data;
+  } catch (error) {
+    throw error;
+  }
+};
+
+/**
+ * Update error report status
+ * @param {string} reportId - Error report ID
+ * @param {string} status - New status (Pending, In Progress, Resolved, Closed)
+ * @returns {Promise<object>}
+ */
+const updateErrorReportStatus = async (reportId, status) => {
+  try {
+    const { data, error } = await supabase
+      .from('error_report')
+      .update({ status })
+      .eq('error_report_id', reportId)
+      .select()
+      .single();
+    
+    if (error) {
+      throw new Error(`Failed to update error report status: ${error.message}`);
+    }
+    
+    return data;
+  } catch (error) {
+    throw error;
+  }
+};
+
 export {
   generateAdminToken,
   verifyTokenOnly,
@@ -469,6 +525,8 @@ export {
   deactivateInvite,
   createUser,
   getAllUsers,
+  getErrorReports,
+  updateErrorReportStatus,
 };
 
 

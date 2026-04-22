@@ -34,6 +34,12 @@ router.get('/users', adminController.getAllUsers);
 // Create a new user
 router.post('/users', adminController.createUser);
 
+// Get all error reports
+router.get('/error-reports', adminController.getErrorReports);
+
+// Update error report status
+router.patch('/error-reports/:reportId', adminController.updateErrorReportStatus);
+
 export default router;
 
 

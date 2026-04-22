@@ -244,6 +244,56 @@ const getAllUsers = async (req, res) => {
   }
 };
 
+/**
+ * Get all error reports
+ * GET /api/admin/error-reports
+ */
+const getErrorReports = async (req, res) => {
+  try {
+    const { status } = req.query;
+    
+    const reports = await adminService.getErrorReports(status);
+    
+    res.status(200).json({
+      message: 'Error reports retrieved successfully',
+      reports,
+    });
+  } catch (error) {
+    console.error('Get error reports error:', error);
+    res.status(500).json({
+      message: 'Failed to retrieve error reports',
+      error: error.message,
+    });
+  }
+};
+
+/**
+ * Update error report status
+ * PATCH /api/admin/error-reports/:reportId
+ */
+const updateErrorReportStatus = async (req, res) => {
+  try {
+    const { reportId } = req.params;
+    const { status } = req.body;
+    
+    if (!status) {
+      return res.status(400).json({ message: 'Status is required' });
+    }
+    
+    const report = await adminService.updateErrorReportStatus(reportId, status);
+    
+    res.status(200).json({
+      message: 'Error report status updated successfully',
+      report,
+    });
+  } catch (error) {
+    console.error('Update error report status error:', error);
+    res.status(400).json({
+      message: error.message || 'Failed to update error report status',
+    });
+  }
+};
+
 export {
   generateToken,
   verifyToken,
@@ -254,6 +304,8 @@ export {
   deactivateInvite,
   createUser,
   getAllUsers,
+  getErrorReports,
+  updateErrorReportStatus,
 };
 
 
